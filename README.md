@@ -1,4 +1,33 @@
-# raspberry-pi
+# Smart Daepa · Raspberry Pi
+
+> Arduino 센서 데이터를 시리얼로 수신하고, 재배 상태를 기록하는 Raspberry Pi 팀 프로젝트
+
+인하공업전문대학 무선네트워크 · 2023년 2학기
+
+## 제가 구현한 부분
+
+토양센서 데이터가 들어오면 **9600 baud 시리얼에서 수분값을 읽어 팀의 `savedata` 함수로 전달**하도록 연결했습니다. [시리얼 수신과 저장 호출 추가](https://github.com/smart-daepa/raspberry-pi/commit/eeb1617) · [수분값 파싱 변경](https://github.com/smart-daepa/raspberry-pi/commit/7d93548)
+
+포트폴리오 버전의 [토양센서 수신 코드](soil/soil.py)는 단독 스케치가 출력하는 `토양 습도(%) : 39` 형식을 읽고 수분 범위를 검증한 뒤 저장 함수에 전달합니다. 카메라·Telegram·InfluxDB 저장 함수는 아래 팀 문서와 코드에서 살펴볼 수 있습니다.
+
+## 장비 없이 실행하는 시리얼 재현 데모
+
+Python 3으로 통합 스케치의 [샘플 프레임](samples/serial.txt)을 파싱하고 로컬 SQLite에 저장합니다. 첫 실행에서는 **4개 레코드와 40% 미만 2건**이 집계됩니다. 같은 파일에 다시 실행하면 읽은 레코드가 누적됩니다.
+
+```bash
+python replay.py --db demo.sqlite3
+python -m unittest -v
+```
+
+| 코드 | 확인할 내용 |
+| --- | --- |
+| [telemetry.py](telemetry.py) | 단독 토양 수분 포맷과 조도·온습도·토양 수분 통합 프레임 파싱 |
+| [replay.py](replay.py) | 검증한 센서 레코드를 SQLite에 저장하고 건조 상태 집계 |
+| [test_telemetry.py](test_telemetry.py) | 잘린 프레임 거부, 실제 SQL 저장 및 40% 경계 확인 |
+
+[프로젝트 전체 소개](https://github.com/withoutsultang/smart-daepa-profile) · [Arduino 펌웨어](https://github.com/withoutsultang/smart-daepa-arduino)
+
+## 팀 프로젝트 기록
 ----
 # 라즈베리 파이 카메라 사용 & 텔레그램 연동 - 이강현
 ## 라즈베리파이 카메라 작동확인 코드 입력

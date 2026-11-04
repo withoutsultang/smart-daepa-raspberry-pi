@@ -1,18 +1,23 @@
-import serial, sys
+from telemetry import parse_soil
 
-sys.path.append('../database')
-from function_savedata import savedata
 
-port = '/dev/ttyACM0'
-brate = 9600
-	
-def soil():
-	seri = serial.Serial(port, baudrate = brate, timeout = None)
+def soil(port="/dev/ttyACM0"):
+    import serial
 
-	while True:
-		if seri.in_waiting != 0:
-			line = seri.readline().decode()
-			soil_humi = float(lin.split(":")[-1].strip())
-			
-			savedata("soil", "soil_humi", soil_humi)
-			
+    from database.function_savedata import savedata
+
+    with serial.Serial(port, baudrate=9600, timeout=2) as device:
+        while True:
+            raw = device.readline()
+            if not raw.endswith(b"\n"):
+                continue
+            try:
+                humidity = parse_soil(raw.decode("utf-8"))
+            except ValueError as error:
+                print(f"Invalid soil reading: {error}")
+                continue
+            savedata("soil", "soil_humi", humidity)
+
+
+if __name__ == "__main__":
+    soil()

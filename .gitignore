@@ -2,3 +2,4 @@ util
 secret.py
 __pycache__
 *.jpg
+*.sqlite3

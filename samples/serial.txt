@@ -1,0 +1,4 @@
+jodo 260 ondo 22.0 51.0 soil_moisture 42
+jodo 270 ondo 22.1 51.0 soil_moisture 40
+jodo 275 ondo 22.2 51.1 soil_moisture 39
+jodo 280 ondo 22.3 51.2 soil_moisture 35
