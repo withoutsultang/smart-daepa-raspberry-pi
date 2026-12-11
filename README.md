@@ -19,6 +19,8 @@ python replay.py --db demo.sqlite3
 python -m unittest -v
 ```
 
+저장된 통합 시리얼 파일은 `python -B inspect_serial.py samples/serial.txt`로 읽기 전용 점검할 수 있습니다. 정상·빈 행·불량 행, 처음 다섯 불량 행 번호와 정상 관측의 토양 수분 범위를 표시합니다. 누락된 필드와 범위 밖 값은 불량 행입니다. 종료 코드는 정상 0, 빈 입력 또는 품질 문제 1, 입력 파일 오류 2입니다.
+
 | 코드 | 확인할 내용 |
 | --- | --- |
 | [telemetry.py](telemetry.py) | 단독 토양 수분 포맷과 조도·온습도·토양 수분 통합 프레임 파싱 |
